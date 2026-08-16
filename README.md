@@ -51,7 +51,47 @@ pnpm dsh web
 
 打开 **设置（Settings）→ 插件（Plugins）→ 插件市场（Plugin Market）** 即可看到全部插件。
 
+## 不安装 pnpm 的手动挂载方式
+
+如果你不想安装 pnpm，也可以直接把插件手动挂到 DSH profile：
+
+```sh
+cd ~/.dsh/profiles/web
+mkdir -p node_modules
+ln -s /Users/tangzhixian/Projects/dsh-plugins-market node_modules/dsh-plugins-market
+```
+
+然后编辑 `~/.dsh/profiles/web/package.json`，在已有内容基础上加入：
+
+```json
+{
+  "dependencies": {
+    "dsh-plugins-market": "file:/Users/tangzhixian/Projects/dsh-plugins-market"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+        "dsh-plugins-market"
+      ]
+    }
+  }
+}
+```
+
+> 注意：保留你原有的 dependencies / bundles，不要覆盖。
+
+保存后重启：
+
+```sh
+dsh web
+```
+
+这样不需要 pnpm 也能让插件市场出现在 **设置 → 插件** 里。
+
 ## 开发 Development
+
 
 ```sh
 npm run test        # 运行测试
