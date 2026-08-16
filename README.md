@@ -34,6 +34,15 @@ dsh plugin --profile web add dsh-plugins-market
 dsh plugin --profile web add file:/Users/tangzhixian/Projects/dsh-plugins-market
 ```
 
+> 本地 `file:` 安装建议使用 pnpm 10+。如果你使用 pnpm 9 并遇到 `ERR_PNPM_ADDING_TO_ROOT`，请升级 pnpm：
+> ```sh
+> npm install -g pnpm@latest
+> ```
+> 也可以改用 GitHub 安装（无需本机 pnpm 处理 workspace root）：
+> ```sh
+> dsh plugin --profile web add github:JAYSONTANG/dsh-plugins-market
+> ```
+
 安装后重启 Web 服务：
 
 ```sh
