@@ -1,0 +1,7 @@
+# dsh-plugins-market bundle patch: adds the Plugin Market tab to the web profile.
+# Host half registers /api/dsh-plugins-market; client half contributes the
+# "Plugin Market" tab under Settings → Plugins.
+
+- insert:
+    - id: dsh-plugins-market
+      name: 'dsh-plugins-market'
