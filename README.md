@@ -16,7 +16,13 @@ An in-harness plugin market for DeepSeek Harness: adds a **Plugin Market** tab u
 
 ## 安装 Install
 
-发布到 npm 后（推荐）：
+从 GitHub 安装：
+
+```sh
+dsh plugin --profile web add github:JAYSONTANG/dsh-plugins-market
+```
+
+发布到 npm 后也可以：
 
 ```sh
 dsh plugin --profile web add dsh-plugins-market
