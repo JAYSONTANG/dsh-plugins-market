@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { fromRegistryPlugin, registryToCatalog } from '../lib/host.js'
+import { fromRegistryPlugin, loadCatalog, registryToCatalog } from '../lib/host.js'
 
 test('fromRegistryPlugin normalizes registry entries', () => {
   const plugin = fromRegistryPlugin({
@@ -51,4 +51,16 @@ test('bundled offline snapshot is present and non-empty', () => {
   const snapshot = JSON.parse(readFileSync(snapshotPath, 'utf8'))
   assert.ok(Array.isArray(snapshot.plugins))
   assert.ok(snapshot.plugins.length > 0)
+})
+
+test('loadCatalog falls back to the bundled snapshot when live fetch fails', async () => {
+  const originalFetch = globalThis.fetch
+  globalThis.fetch = async () => { throw new Error('offline') }
+  try {
+    const catalog = await loadCatalog('zh')
+    assert.equal(catalog.source, 'snapshot')
+    assert.ok(catalog.plugins.length > 0)
+  } finally {
+    globalThis.fetch = originalFetch
+  }
 })
